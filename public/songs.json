@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Creep",
+    "atrist": "Radiohead",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Smells Like Teen Spirit",
+    "atrist": "Nirvana",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Jeremy",
+    "atrist": "Pearl Jam",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Enter Sandman",
+    "atrist": "Metallica",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Everlong",
+    "atrist": "Foo Fighters",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "No One Knows",
+    "atrist": "Queens of the Stone Age",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Hysteria",
+    "atrist": "Muse",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Seven Nation Army",
+    "atrist": "The White Stripes",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Last Nite",
+    "atrist": "The Strokes",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Stairway to Heaven",
+    "atrist": "Led Zeppelin",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Comfortably Numb",
+    "atrist": "Pink Floyd",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Come Together",
+    "atrist": "The Beatles",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Let It Happen",
+    "atrist": "Tame Impala",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Holocene",
+    "atrist": "Bon Iver",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Dog Days Are Over",
+    "atrist": "Florence + The Machine",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Take Me to Church",
+    "atrist": "Hozier",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Breezeblocks",
+    "atrist": "alt-J",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Heat Waves",
+    "atrist": "Glass Animals",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Lonely Boy",
+    "atrist": "The Black Keys",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Sweater Weather",
+    "atrist": "The Neighbourhood",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Pumped Up Kicks",
+    "atrist": "Foster the People",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Kids",
+    "atrist": "MGMT",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Walking on a Dream",
+    "atrist": "Empire of the Sun",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "1901",
+    "atrist": "Phoenix",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "What You Know",
+    "atrist": "Two Door Cinema Club",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "A-Punk",
+    "atrist": "Vampire Weekend",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Ain't No Rest for the Wicked",
+    "atrist": "Cage the Elephant",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Evil",
+    "atrist": "Interpol",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Just Like Heaven",
+    "atrist": "The Cure",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Love Will Tear Us Apart",
+    "atrist": "Joy Division",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Blue Monday",
+    "atrist": "New Order",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Enjoy the Silence",
+    "atrist": "Depeche Mode",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "How Soon Is Now?",
+    "atrist": "The Smiths",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Where Is My Mind?",
+    "atrist": "Pixies",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Teen Age Riot",
+    "atrist": "Sonic Youth",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Feel the Pain",
+    "atrist": "Dinosaur Jr.",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Only Shallow",
+    "atrist": "My Bloody Valentine",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Alison",
+    "atrist": "Slowdive",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Bitter Sweet Symphony",
+    "atrist": "The Verve",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Wonderwall",
+    "atrist": "Oasis",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Song 2",
+    "atrist": "Blur",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Feel Good Inc.",
+    "atrist": "Gorillaz",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Around the World",
+    "atrist": "Daft Punk",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Teardrop",
+    "atrist": "Massive Attack",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Glory Box",
+    "atrist": "Portishead",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Hyperballad",
+    "atrist": "Björk",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Hoppípolla",
+    "atrist": "Sigur Rós",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Paranoid Android",
+    "atrist": "Radiohead",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "Karma Police",
+    "atrist": "Radiohead",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  },
+  {
+    "name": "No Rain",
+    "atrist": "Blind Melon",
+    "refs": {
+      "youtube": "",
+      "spotify": ""
+    }
+  }
+]
