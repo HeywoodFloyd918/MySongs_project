@@ -1,5 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import type { Song } from '../../models/song';
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { Playlist } from '../../models/playlist';
 
 interface IPlaylistsState {
@@ -7,29 +6,29 @@ interface IPlaylistsState {
 }
 
 const playlistsState: IPlaylistsState = {
-    playlists: [],
+  playlists: [],
 };
 
-// export const fetchIngredients = createAsyncThunk<TIngredient[], void>(
-//   'burgerIngredientsSlice/fetchIngredients',
-//   async (_, thunkObject) => {
-//     const response = await getIngredientsApi();
-//     const dispatch = thunkObject.dispatch;
-//     dispatch(saveIngredients(response));
-//     return response;
-//   }
-// );
+export const fetchPlaylists = createAsyncThunk<Playlist[], void>(
+  'playlists/fetchPlaylists',
+  async (_, thunkObject) => {
+    console.log(2);
+    const request = await fetch("http://localhost:3222/playlists");
+    const response = await request.json()
+    console.log(response);
+    const dispatch = thunkObject.dispatch;
+    dispatch(savePlaylists(response));
+    return response;
+  }
+);
 
 const playlistsSlice = createSlice({
   name: 'playlists',
   initialState: playlistsState,
   reducers: {
-    // saveIngredients: (state, action: PayloadAction<TIngredient[]>) => {
-    //   state.ingredients = action.payload;
-    //   state.buns = action.payload.filter((item) => item.type === 'bun');
-    //   state.mains = action.payload.filter((item) => item.type === 'main');
-    //   state.sauces = action.payload.filter((item) => item.type === 'sauce');
-    // },
+    savePlaylists: (state, action: PayloadAction<Playlist[]>) => {
+      state.playlists = action.payload;
+    },
   },
   selectors: {
     playlistsSelector: (state) => state.playlists,
@@ -37,8 +36,8 @@ const playlistsSlice = createSlice({
 });
 
 export default playlistsSlice.reducer;
-// export const { saveIngredients } =
-//   burgerIngredientsSlice.actions;
-// export const {
-//   ingredientDetailsSelector
-// } = burgerIngredientsSlice.selectors;
+export const { savePlaylists } =
+  playlistsSlice.actions;
+export const {
+  playlistsSelector
+} = playlistsSlice.selectors;

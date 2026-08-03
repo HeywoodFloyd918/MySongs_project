@@ -1,13 +1,16 @@
 import type { FC } from "react"
+import type { Playlist } from "../../../../models/playlist"
 
-type Props = {}
+type Props = {
+    element: Playlist
+}
 
-const PlaylistItem: FC<Props> = () => {
+const PlaylistItem: FC<Props> = ({element}) => {
    
-
     return (
-        <div>
-
+        <div style={{backgroundColor: `rgb(${element.color})`}}>
+            <p>{element.name}</p>
+            {element.songs.map((item)=><p>{item.name}</p>)}
         </div>
     )
 }

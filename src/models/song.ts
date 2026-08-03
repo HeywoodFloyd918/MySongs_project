@@ -4,5 +4,6 @@ export type Song = {
     refs: {
         youtube: string,
         spotify: string
-    }
+    },
+    id : number
 }

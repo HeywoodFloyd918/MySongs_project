@@ -11,10 +11,9 @@ const songsState: ISongsState = {
 
 export const fetchSongs = createAsyncThunk<Song[], void>(
   'songs/fetchSongs',
-  async (_, thunkObject) => {
+  async (params, thunkObject) => {
     console.log(1);
-    
-    const request = await fetch("./songs.json");
+    const request = await fetch("http://localhost:3222/songs");
     const response = await request.json()
     console.log(response);
     const dispatch = thunkObject.dispatch;
