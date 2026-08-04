@@ -10,7 +10,6 @@ const SongsList: FC<Props> = () => {
     const songs = useAppSelector(songsSelector);
 
     console.log(songs);
-    
     return (
         <div>
             {songs.map((item)=><SongItem element={item}/>)}

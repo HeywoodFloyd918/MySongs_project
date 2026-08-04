@@ -9,11 +9,14 @@ const songsState: ISongsState = {
   songsList: [],
 };
 
-export const fetchSongs = createAsyncThunk<Song[], void>(
+export const fetchSongs = createAsyncThunk<Song[], string>(
   'songs/fetchSongs',
-  async (params, thunkObject) => {
-    console.log(1);
-    const request = await fetch("http://localhost:3222/songs");
+  async (param: string, thunkObject) => {
+    console.log(param);
+    let url = "http://localhost:3222/songs"
+    if (param)
+      url+="/?"+param.toString();
+    const request = await fetch(url);
     const response = await request.json()
     console.log(response);
     const dispatch = thunkObject.dispatch;

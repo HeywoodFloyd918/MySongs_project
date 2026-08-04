@@ -9,7 +9,7 @@ const SongItem: FC<Props> = ({element}) => {
    
     return (
         <div>
-            <p>{element.name}</p>
+            <p>Название : {element.name}</p>
             <p>Исполнитель: {element.artist}</p>
         </div>
     )
