@@ -11,16 +11,13 @@ const FilterSongsForm: FC<Props> = () => {
     const dispatch = useAppDispatch()
     const [state, setState] = useState({inputValue:""});
     useEffect(() => {
-        console.log(searchParams.toString());
         dispatch(fetchSongs(searchParams.toString()))
     }, [searchParams])
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         setSearchParams({ find_name: state.inputValue })
     }
-    const handleGroupClick = (artistName: string)=>{
-        console.log(state.inputValue);
-        
+    const handleGroupClick = (artistName: string)=>{      
         setSearchParams({find_artist : artistName})
     }
     return (

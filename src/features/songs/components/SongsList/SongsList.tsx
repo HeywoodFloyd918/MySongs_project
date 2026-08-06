@@ -7,12 +7,10 @@ import { useSearchParams } from "react-router-dom";
 type Props = {}
 
 const SongsList: FC<Props> = () => {
-    const songs = useAppSelector(songsSelector);
-
-    console.log(songs);
+    const songs = useAppSelector(songsSelector);;
     return (
         <div>
-            {songs.map((item)=><SongItem element={item}/>)}
+            {songs.map((item)=><SongItem playlistId={-1} fromPlaylistsPage={false} element={item}/>)}
         </div>
     )
 }

@@ -7,8 +7,6 @@ type Props = {}
 
 const PlaylistsList: FC<Props> = () => {
     const playlists = useAppSelector(playlistsSelector);
-    console.log(playlists);
-
     return (
         <div>
             {playlists.map((item) => <PlaylistItem element={item}></PlaylistItem>)}

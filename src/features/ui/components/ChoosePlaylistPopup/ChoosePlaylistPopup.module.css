@@ -1,0 +1,8 @@
+.popup_playlists{
+    position: absolute;
+    background-color: burlywood;
+    padding: 10px;
+    right: 0;
+    top: 0;
+    z-index: 1000;
+}

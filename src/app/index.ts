@@ -3,10 +3,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import { useDispatch, useSelector, type TypedUseSelectorHook } from "react-redux";
 import songsSlice from "../features/songs/songsSlice"
 import playlistsSlice from "../features/playlists/playlistsSlice"
+import uiSlice from "../features/ui/uiSlice"
 const store = configureStore({
     reducer: {
         songs: songsSlice,
-        playlists: playlistsSlice
+        playlists: playlistsSlice,
+        ui: uiSlice
     },
 })
 

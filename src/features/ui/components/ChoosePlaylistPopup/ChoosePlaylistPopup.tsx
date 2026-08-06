@@ -1,0 +1,25 @@
+import type { FC } from "react"
+import { useAppDispatch, useAppSelector } from "../../../../app/";
+import { addSongToPlaylist, playlistsSelector } from "../../../playlists/playlistsSlice";
+import styles from "./ChoosePlaylistPopup.module.css"
+
+type Props = {
+    songId: number
+}
+
+const ChoosePlaylistPopup: FC<Props> = (props) => {
+    const playlists = useAppSelector(playlistsSelector);
+    const dispatch =  useAppDispatch();
+    const handlePlaylistChoose = (playlistId: number) => {
+        dispatch(addSongToPlaylist({songId: props.songId, playlistId: playlistId}))
+    }
+    return (
+        <ul className={styles.popup_playlists}>
+            {playlists.map((item)=>
+                <li onClick={()=>handlePlaylistChoose(item.id)}>{item.name}</li>
+            )}
+        </ul>
+    )
+}
+
+export default ChoosePlaylistPopup
