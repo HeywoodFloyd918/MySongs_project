@@ -11,7 +11,7 @@ const PlaylistItem: FC<Props> = ({element}) => {
     return (
         <div style={{backgroundColor: `rgb(${element.color})`}}>
             <p>{element.name}</p>
-            {element.songs.map((item)=><SongItem fromPlaylistsPage={true} playlistId={element.id} element={item} ></SongItem>)}
+            {element.songs.map((item)=><SongItem key={item.id} fromPlaylistsPage={true} playlistId={element.id} element={item} ></SongItem>)}
         </div>
     )
 }

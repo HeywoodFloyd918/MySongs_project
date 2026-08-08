@@ -9,9 +9,9 @@ const songsState: ISongsState = {
   songsList: [],
 };
 
-export const fetchSongs = createAsyncThunk<Song[], string>(
+export const fetchSongs = createAsyncThunk<Song[], string|null>(
   'songs/fetchSongs',
-  async (param: string, thunkObject) => {
+  async (param: string|null, thunkObject) => {
     let url = "http://localhost:3222/songs"
     if (param)
       url+="/?"+param.toString();

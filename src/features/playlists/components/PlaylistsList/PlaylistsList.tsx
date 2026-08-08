@@ -9,7 +9,7 @@ const PlaylistsList: FC<Props> = () => {
     const playlists = useAppSelector(playlistsSelector);
     return (
         <div>
-            {playlists.map((item) => <PlaylistItem element={item}></PlaylistItem>)}
+            {playlists.map((item) => <PlaylistItem key={item.id} element={item}></PlaylistItem>)}
         </div>
     )
 }

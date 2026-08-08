@@ -16,7 +16,7 @@ const ChoosePlaylistPopup: FC<Props> = (props) => {
     return (
         <ul className={styles.popup_playlists}>
             {playlists.map((item)=>
-                <li onClick={()=>handlePlaylistChoose(item.id)}>{item.name}</li>
+                <li key={item.id} onClick={()=>handlePlaylistChoose(item.id)}>{item.name}</li>
             )}
         </ul>
     )
