@@ -1,0 +1,7 @@
+.spotifyIFrame{
+    border-radius: 12px;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+}

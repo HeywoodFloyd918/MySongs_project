@@ -3,11 +3,12 @@ import type { Song } from "../../../../models/song"
 import { useAppDispatch, useAppSelector } from "../../../../app/"
 import { choosePlaylistPopupSelector, listenSongPopupSelector, openChoosePlaylistPopup, openListenSongPopupPopup } from "../../../ui/uiSlice"
 import ChoosePlaylistPopup from "../../../ui/components/ChoosePlaylistPopup/ChoosePlaylistPopup"
-import styles from "./SongItem.module.css"
+import style from "./SongItem.module.css"
 import { removeSongFromPlaylist } from "../../../playlists/playlistsSlice"
 import ListenSongPopup from "../../../ui/components/ListenSongPopup/ListenSongPopup"
 import { motion, AnimatePresence } from 'framer-motion';
-
+import { RiGroupFill } from "react-icons/ri";
+import { FaItunesNote, FaSave, FaPlay } from "react-icons/fa";
 type Props = {
     element: Song,
     playlistId: number;
@@ -18,16 +19,30 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
     const dispatch = useAppDispatch()
     const choosePlaylistPopup = useAppSelector(choosePlaylistPopupSelector);
     const listenSongPopup = useAppSelector(listenSongPopupSelector)
+    console.log(element);
+    
     return (
-        <div className={styles.song_container}>
-            <p>Название : {element.name}</p>
-            <p>Исполнитель: {element.artist}</p>
-            <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}>Добавить в плейлист</button>
-            <button onClick={() => { dispatch(openListenSongPopupPopup(element.id)) }}>Слушать</button>
+        <div className={style.song_container}>
+            <div className={style.song_row1}>
+                <div>
+                    <FaItunesNote />
+                    <span>{element.name}</span>
+                </div>
+
+                <div>
+                    <RiGroupFill />
+                    <span>{element.artist}</span>
+                </div>
+            </div>
+            <div>
+                {!fromPlaylistsPage && <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}><FaSave />Добавить в плейлист</button>}
+                <button onClick={() => { dispatch(openListenSongPopupPopup(element.id)) }}><FaPlay />Слушать</button>
+            </div>
             <AnimatePresence>
                 {(choosePlaylistPopup.isOpen && choosePlaylistPopup.songId === element.id) &&
                     <motion.div
-                        initial={{ opacity: 0}}   // начальное состояние
+                        className={style.motionDivPlaylists}
+                        initial={{ opacity: 0 }}   // начальное состояние
                         animate={{ opacity: 1 }}    // конечное
                         exit={{ opacity: 0 }}      // при удалении
                         transition={{ duration: 0.9 }}
@@ -36,8 +51,20 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
                     </motion.div>
                 }
             </AnimatePresence>
+            <AnimatePresence>
+                {(listenSongPopup.isOpen && listenSongPopup.songId === element.id) &&
+                    <motion.div
+                        className={style.motionDivListen}
+                        initial={{ opacity: 0 }}   // начальное состояние
+                        animate={{ opacity: 1 }}    // конечное
+                        exit={{ opacity: 0 }}      // при удалении
+                        transition={{ duration: 0.9 }}
+                    >
+                        <ListenSongPopup song={element}></ListenSongPopup>
+                    </motion.div>
+                }
+            </AnimatePresence>
 
-            {(listenSongPopup.isOpen && listenSongPopup.songId === element.id) && <ListenSongPopup song={element}></ListenSongPopup>}
 
             {fromPlaylistsPage &&
                 <button onClick={() => dispatch(removeSongFromPlaylist({ songId: element.id, playlistId: playlistId }))}>Удалить из плейлиста</button>

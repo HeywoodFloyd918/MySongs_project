@@ -7,26 +7,21 @@ type Props = {}
 
 const CreatePlaylistForm: FC<Props> = () => {
     const dispatch = useAppDispatch();
-    const [state, setState] = useState({ inputName: '', inputColor: '' })
+    const [state, setState] = useState({ inputName: '' })
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        dispatch(createPlaylist({inputName:state.inputName,inputColor: state.inputColor}))
+        dispatch(createPlaylist({inputName:state.inputName}))
     }
 
     const inputNameHandler=(e: React.InputEvent<HTMLInputElement>)=>{
         setState({...state, inputName:e.currentTarget.value})  
     }
     
-    const inputColorHandler=(e: React.InputEvent<HTMLInputElement>)=>{
-        setState({...state, inputColor:e.currentTarget.value})  
-    }
-
     return (
         <div>
             <form onSubmit={handleSubmit}>
                 <input onInput={inputNameHandler} placeholder="Название плейлиста"></input>
-                <input onInput={inputColorHandler} placeholder="Цвет плейлиста"></input>
                 <button>Создать</button>
             </form>
         </div>

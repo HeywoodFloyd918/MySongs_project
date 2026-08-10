@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { Playlist } from '../../models/playlist';
 import { color } from 'motion';
+import { closeChoosePlaylistPopup } from '../ui/uiSlice';
 
 interface IPlaylistsState {
   playlists: Playlist[];
@@ -24,7 +25,6 @@ export const fetchPlaylists = createAsyncThunk<Playlist[], void>(
 
 interface CreatePlaylistParams {
   inputName: string;
-  inputColor: string;
 }
 
 export const createPlaylist = createAsyncThunk<void, CreatePlaylistParams>(
@@ -37,7 +37,6 @@ export const createPlaylist = createAsyncThunk<void, CreatePlaylistParams>(
       },
       body: JSON.stringify({
         name: params.inputName,
-        color: params.inputColor
       })
     });
     const response = await request.json()
@@ -67,6 +66,7 @@ export const addSongToPlaylist = createAsyncThunk<void, SongToPlaylistParams>(
     const response = await request.json()
     const dispatch = thunkObject.dispatch;
     dispatch(fetchPlaylists());
+    dispatch(closeChoosePlaylistPopup());
   }
 );
 
