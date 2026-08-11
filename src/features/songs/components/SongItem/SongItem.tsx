@@ -20,24 +20,31 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
     const choosePlaylistPopup = useAppSelector(choosePlaylistPopupSelector);
     const listenSongPopup = useAppSelector(listenSongPopupSelector)
     console.log(element);
-    
+
     return (
         <div className={style.song_container}>
-            <div className={style.song_row1}>
+
+            <div className={style.col1}>
+                <div>
+                    <RiGroupFill />
+                    <span>{element.artist}</span>
+                </div>
+                {fromPlaylistsPage &&
+                    <button onClick={() => dispatch(removeSongFromPlaylist({ songId: element.id, playlistId: playlistId }))}>Удалить из плейлиста</button>
+                }
+                {!fromPlaylistsPage && <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}><FaSave />Добавить в плейлист</button>}
+            </div>
+            <div className={"verticalLine"}> </div>
+            <div className={style.col2}>
                 <div>
                     <FaItunesNote />
                     <span>{element.name}</span>
                 </div>
 
-                <div>
-                    <RiGroupFill />
-                    <span>{element.artist}</span>
-                </div>
-            </div>
-            <div>
-                {!fromPlaylistsPage && <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}><FaSave />Добавить в плейлист</button>}
                 <button onClick={() => { dispatch(openListenSongPopupPopup(element.id)) }}><FaPlay />Слушать</button>
             </div>
+
+
             <AnimatePresence>
                 {(choosePlaylistPopup.isOpen && choosePlaylistPopup.songId === element.id) &&
                     <motion.div
@@ -64,12 +71,6 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
                     </motion.div>
                 }
             </AnimatePresence>
-
-
-            {fromPlaylistsPage &&
-                <button onClick={() => dispatch(removeSongFromPlaylist({ songId: element.id, playlistId: playlistId }))}>Удалить из плейлиста</button>
-            }
-
         </div>
     )
 }

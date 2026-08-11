@@ -1,0 +1,14 @@
+.header {
+    margin: 15px;
+    position: fixed;
+}
+
+.header a {
+    text-decoration: none;
+    color: inherit;
+    margin-left: 15px;
+}
+
+.ref_active_border{
+    border-bottom: 4px solid var(--color-border); 
+}

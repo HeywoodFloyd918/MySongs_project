@@ -1,0 +1,22 @@
+.filter_songs_form input {
+    height: 34px;
+    border: none;
+   
+}
+
+.filter_songs_form button {
+    height: 40px;
+}
+
+.filter_songs_form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.filter_songs {
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}

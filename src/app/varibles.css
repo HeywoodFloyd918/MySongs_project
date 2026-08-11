@@ -1,25 +1,25 @@
 :root {
   /* Основные цвета */
-  --color-bg: hsl(40, 25%, 97%);
-  /* очень светлый песочный (фон) */
-  --color-text: hsl(30, 15%, 18%);
-  /* тёмный шоколадно-серый (текст) */
+  --color-bg: hsl(210, 20%, 98%);
+  /* (фон) */
+  --color-text: hsl(215, 25%, 10%);
+  /* (текст) */
 
   /* Акцентная гамма */
-  --color-primary: hsl(39, 100%, 55%);
-  /* насыщенный песочный (золотистый) */
-  --color-secondary: hsl(39, 70%, 80%);
-  /* светлый песочный (для фона кнопок, ховеров) */
+  --color-primary: hsla(0, 25%, 89%, 0.5);
+  --color-secondary: hsla(115, 11%, 78%, 0.692);
+  /*  (для фона кнопок, ховеров) */
 
   /* Вспомогательные */
-  --color-border: hsl(39, 20%, 88%);
-  /* светлый бежевый (границы) */
+  --color-border:hsl(33, 46%, 88%);
+  
+  /*(границы) */
   --color-hover: hsl(39, 100%, 45%);
-  /* более тёмный песочный (наведение) */
+  /* бнаведение) */
   --color-muted: hsl(30, 10%, 45%);
-  /* приглушённый коричневато-серый (подписи) */
+  /* (подписи) */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: Roboto, system-ui, 'Segoe UI' , sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 }
