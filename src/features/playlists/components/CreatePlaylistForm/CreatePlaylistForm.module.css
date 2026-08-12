@@ -1,0 +1,21 @@
+.create_playlist_form input {
+    height: 34px;
+    border: none;
+}
+
+.create_playlist_form button {
+    height: 40px;
+}
+
+.create_playlist_form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.create_playlist {
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}

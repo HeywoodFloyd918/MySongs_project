@@ -1,8 +1,7 @@
 import { useState, type FC } from "react"
-import { useDispatch } from "react-redux"
 import { createPlaylist } from "../../playlistsSlice";
 import { useAppDispatch } from "../../../../app/";
-
+import style from "./CreatePlaylistForm.module.css"
 type Props = {}
 
 const CreatePlaylistForm: FC<Props> = () => {
@@ -19,10 +18,10 @@ const CreatePlaylistForm: FC<Props> = () => {
     }
     
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <input onInput={inputNameHandler} placeholder="Название плейлиста"></input>
-                <button>Создать</button>
+        <div className={style.create_playlist}>
+            <form onSubmit={handleSubmit} className={style.create_playlist_form}>
+                <input onInput={inputNameHandler} placeholder="Playlist name"></input>
+                <button>Create</button>
             </form>
         </div>
     )

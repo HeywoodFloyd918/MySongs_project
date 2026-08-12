@@ -1,14 +1,41 @@
 .header {
-    margin: 15px;
-    position: fixed;
+  margin: 15px;
+  position: fixed;
+  display: flex;       /* чтобы ссылки стояли в ряд */
+  gap: 20px;           /* отступ между ссылками (можно оставить margin-left) */
 }
 
 .header a {
-    text-decoration: none;
-    color: inherit;
-    margin-left: 15px;
+  text-decoration: none;
+  color: inherit;
+  /* margin-left: 15px; убираем, используем gap */
+  position: relative;   /* для позиционирования псевдоэлемента */
+  padding-bottom: 6px;  /* чтобы подчеркивание не прилипало к тексту */
+  font-size: 18px;      /* по желанию */
+  transition: color 0.2s;
 }
 
-.ref_active_border{
-    border-bottom: 4px solid var(--color-border); 
+/* Псевдоэлемент – само подчёркивание */
+.header a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-border, #0077ff); /* задайте свой цвет */
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: center; /* можно left/right для направления */
+}
+
+/* При активной ссылке подчёркивание показывается */
+.header a.active::after {
+  transform: scaleX(1);
+}
+
+/* Дополнительно: при наведении можно тоже показывать (по желанию) */
+.header a:hover::after {
+  transform: scaleX(1);
+  transition-duration: 0.2s;
 }

@@ -30,9 +30,9 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
                     <span>{element.artist}</span>
                 </div>
                 {fromPlaylistsPage &&
-                    <button onClick={() => dispatch(removeSongFromPlaylist({ songId: element.id, playlistId: playlistId }))}>Удалить из плейлиста</button>
+                    <button onClick={() => dispatch(removeSongFromPlaylist({ songId: element.id, playlistId: playlistId }))}>Remove from playlist</button>
                 }
-                {!fromPlaylistsPage && <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}><FaSave />Добавить в плейлист</button>}
+                {!fromPlaylistsPage && <button onClick={() => { dispatch(openChoosePlaylistPopup(element.id,)) }}><FaSave />Add to playlist</button>}
             </div>
             <div className={"verticalLine"}> </div>
             <div className={style.col2}>
@@ -41,7 +41,7 @@ const SongItem: FC<Props> = ({ element, playlistId, fromPlaylistsPage }) => {
                     <span>{element.name}</span>
                 </div>
 
-                <button onClick={() => { dispatch(openListenSongPopupPopup(element.id)) }}><FaPlay />Слушать</button>
+                <button onClick={() => { dispatch(openListenSongPopupPopup(element.id)) }}><FaPlay />Listen</button>
             </div>
 
 
