@@ -1,12 +1,10 @@
 import type { FC } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import SongsList from "../../features/songs/components/SongsList/SongsList";
 import FilterSongsForm from "../../features/songs/components/FilterSongsForm/FilterSongsForm";
 import style from "../UniversalPagesStyle.module.css";
 
-type Props = {};
-
-const SongsPage: FC<Props> = () => {
+const SongsPage: FC = () => {
   return (
     <motion.div
       className={style.page_universal}

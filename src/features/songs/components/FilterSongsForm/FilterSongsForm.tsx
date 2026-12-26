@@ -1,32 +1,50 @@
-import { useEffect, useState, type FC } from "react"
+import { useEffect, type FC } from "react"
 import { useSearchParams } from "react-router-dom";
+import { IoClose } from "react-icons/io5";
+import { FiSearch } from "react-icons/fi";
 import { useAppDispatch } from "../../../../app/";
 import { fetchSongs } from "../../songsSlice";
 import style from "./FilterSongsForm.module.css"
-type Props = {
-}
 
-const FilterSongsForm: FC<Props> = () => {
+const FilterSongsForm: FC = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const dispatch = useAppDispatch()
-    const [state, setState] = useState({inputValue:""});
+    const findName = searchParams.get("find_name") ?? ""
+    const findArtist = searchParams.get("find_artist")
+
+    // Песни грузим при каждом изменении query-параметров (поиск, фильтр по артисту, кнопки назад/вперёд)
     useEffect(() => {
         dispatch(fetchSongs(searchParams.toString()))
-    }, [searchParams])
+    }, [searchParams, dispatch])
+
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        setSearchParams({ find_name: state.inputValue })
+        const nextParams = new URLSearchParams(searchParams)
+        const value = String(new FormData(e.currentTarget).get("find_name") ?? "").trim()
+        // Пустой find_name бэкенд отклоняет (400), поэтому просто убираем параметр
+        if (value) nextParams.set("find_name", value)
+        else nextParams.delete("find_name")
+        setSearchParams(nextParams)
     }
-    // const handleGroupClick = (artistName: string)=>{      
-    //     setSearchParams({find_artist : artistName})
-    // }
+
+    const resetArtistHandler = () => {
+        const nextParams = new URLSearchParams(searchParams)
+        nextParams.delete("find_artist")
+        setSearchParams(nextParams)
+    }
+
     return (
         <div className={style.filter_songs}>
             <form className={style.filter_songs_form} onSubmit={handleSubmit}>
-                <input placeholder="Find song" onInput={(e: React.InputEvent<HTMLInputElement>) => { setState({...state, inputValue:e.currentTarget.value}) }}></input>
-                <button>Искать</button>
+                {/* key пересоздаёт поле, когда find_name меняется извне (кнопки назад/вперёд) */}
+                <input key={findName} name="find_name" placeholder="Find song" defaultValue={findName}></input>
+                <button><FiSearch />Search</button>
             </form>
-            {/* <span onClick={() => handleGroupClick("Nirvana")} style={{backgroundColor: "var(--color-secondary)"}}>Nirvana</span> */}
+            {findArtist &&
+                <span className={style.artist_filter} onClick={resetArtistHandler} title="Reset artist filter">
+                    Artist: {findArtist}<IoClose />
+                </span>
+            }
         </div>
     )
 }

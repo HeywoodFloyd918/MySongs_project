@@ -1,7 +1,28 @@
-.youTubeIFrame{
+.youTubeWidget {
     position: fixed;
-    bottom: 0;
-    right: 0;
+    bottom: 16px;
+    right: 16px;
+    z-index: 1500;
     width: 30%;
-    border-radius: 12px;
+    min-width: 300px;
+}
+
+.youTubeIFrame {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+}
+
+.closeButton {
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    z-index: 1;
+    padding: 6px;
+    font-size: 16px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow);
 }

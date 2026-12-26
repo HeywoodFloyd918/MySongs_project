@@ -1,10 +1,9 @@
 import type { FC } from "react";
 import { useAppSelector } from "../../../../app/";
-import { playlistsSelector } from "../../playlistsSlice";
+import { playlistsLoadingSelector, playlistsSelector } from "../../playlistsSlice";
 import PlaylistItem from "../PlaylistItem/PlaylistItem";
-import { motion, AnimatePresence, type MotionProps } from "framer-motion";
-
-type Props = {};
+import Loader from "../../../ui/components/Loader/Loader";
+import { motion, AnimatePresence, type MotionProps } from "motion/react";
 
 // Явно типизируем как MotionProps
 const itemAnimation: MotionProps = {
@@ -14,8 +13,17 @@ const itemAnimation: MotionProps = {
   transition: { duration: 0.25, ease: "easeOut" },
 };
 
-const PlaylistsList: FC<Props> = () => {
+const PlaylistsList: FC = () => {
   const playlists = useAppSelector(playlistsSelector);
+  const isLoading = useAppSelector(playlistsLoadingSelector);
+
+  if (isLoading && playlists.length === 0) {
+    return <Loader />;
+  }
+
+  if (playlists.length === 0) {
+    return <p>You have no playlists yet. Create the first one above!</p>;
+  }
 
   return (
     <motion.div layout>
@@ -24,7 +32,7 @@ const PlaylistsList: FC<Props> = () => {
           <motion.div
             key={item.id}
             layout
-            {...itemAnimation} // теперь TypeScript не ругается
+            {...itemAnimation}
           >
             <PlaylistItem element={item} />
           </motion.div>

@@ -1,0 +1,65 @@
+.auth {
+    padding: 48px 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.auth_form {
+    width: 380px;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 28px;
+    text-align: left;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.auth_form h2 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.auth_form button {
+    height: 44px;
+    margin-top: 4px;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.auth_form button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 14px;
+}
+
+.switch_mode {
+    margin: 4px 0 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+.switch_mode a {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* Подсказка с демо-аккаунтом */
+.demo {
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--color-muted);
+    background-color: var(--color-primary);
+    border-radius: var(--radius-small);
+}

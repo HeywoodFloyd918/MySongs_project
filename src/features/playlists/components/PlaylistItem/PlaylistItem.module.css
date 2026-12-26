@@ -2,9 +2,153 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 12px;
+
     width: 100%;
-    max-height: 240px;
-    min-height: 190px;
-    overflow: auto;
-    margin-top: 10px;
+    max-width: 760px;
+    box-sizing: border-box;
+
+    margin: 0 auto 16px;
+    padding: 16px 20px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-border);   /* цвет полосы задаётся из цвета плейлиста (inline style) */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* Шапка плейлиста: название + действия */
+.playlist_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.playlist_title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+}
+
+.playlist_name {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.songs_count,
+.owner {
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.owner {
+    padding: 1px 8px;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+}
+
+.playlist_actions {
+    display: flex;
+    gap: 6px;
+}
+
+.actionSvg {
+    padding: 6px;
+    font-size: 20px;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    color: var(--color-muted);
+    transition:
+        color var(--transition),
+        background-color var(--transition);
+}
+
+.actionSvg:hover {
+    color: var(--color-text);
+    background-color: var(--color-primary);
+}
+
+.actionSvg.delete:hover {
+    color: var(--color-danger);
+}
+
+
+/* Контейнер песен */
+.songs_container {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty {
+    margin: 4px 0;
+    font-size: 15px;
+    color: var(--color-muted);
+}
+
+
+/* Три точки / свернуть */
+.threeDotsSvg {
+    font-size: 28px;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+
+.threeDotsSvg:hover {
+    color: var(--color-text);
+    transform: scale(1.2);
+}
+
+
+.threeDotsSvg:active {
+    transform: scale(0.95);
+}
+
+
+/* Форма редактирования */
+.edit_form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.edit_form input[type="color"] {
+    width: 46px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.error {
+    width: 100%;
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 14px;
+}
+
+/* Save — главная кнопка формы */
+.edit_form button:not([type="button"]) {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.edit_form button:not([type="button"]):hover {
+    background-color: var(--color-accent-hover);
 }

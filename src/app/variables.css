@@ -1,0 +1,40 @@
+:root {
+  /* Основные цвета */
+  --color-bg: hsl(40, 33%, 97%);
+  /* (фон страницы) */
+  --color-surface: hsl(0, 0%, 100%);
+  /* (фон карточек, форм, попапов) */
+  --color-text: hsl(30, 12%, 14%);
+  /* (текст) */
+
+  /* Акцентная гамма */
+  --color-primary: hsl(30, 40%, 95%);
+  /* (лёгкая подложка: ховеры, плашки) */
+  --color-secondary: hsl(115, 14%, 86%);
+  /* (фон кнопок) */
+  --color-accent: hsl(115, 16%, 38%);
+  /* (активные элементы, главные кнопки) */
+  --color-accent-hover: hsl(115, 16%, 32%);
+  /* (наведение на главные кнопки) */
+
+  /* Вспомогательные */
+  --color-border: hsl(33, 38%, 88%);
+  /* (границы) */
+  --color-hover: hsl(115, 14%, 80%);
+  /* (наведение на кнопки) */
+  --color-muted: hsl(30, 8%, 48%);
+  /* (подписи) */
+  --color-danger: hsl(0, 60%, 48%);
+  /* (ошибки, удаление) */
+
+  /* Скругления, тени, анимации */
+  --radius: 12px;
+  --radius-small: 8px;
+  --shadow: 0 1px 2px hsla(30, 30%, 20%, 0.05), 0 4px 14px hsla(30, 30%, 20%, 0.06);
+  --shadow-hover: 0 2px 4px hsla(30, 30%, 20%, 0.06), 0 8px 24px hsla(30, 30%, 20%, 0.1);
+  --transition: 0.2s ease;
+
+  --sans: Roboto, system-ui, 'Segoe UI' , sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}

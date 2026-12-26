@@ -1,18 +1,36 @@
 .header {
-  margin: 15px;
-  position: fixed;
+  position: sticky;    /* шапка остаётся сверху при прокрутке и не перекрывает контент */
+  top: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  background-color: hsla(40, 33%, 97%, 0.85);
+  backdrop-filter: blur(8px);   /* лёгкое размытие контента под шапкой при прокрутке */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
   display: flex;       /* чтобы ссылки стояли в ряд */
-  gap: 20px;           /* отступ между ссылками (можно оставить margin-left) */
+  align-items: center;
+  gap: 24px;           /* отступ между ссылками */
 }
 
 .header a {
   text-decoration: none;
-  color: inherit;
-  /* margin-left: 15px; убираем, используем gap */
+  color: var(--color-muted);
   position: relative;   /* для позиционирования псевдоэлемента */
-  padding-bottom: 6px;  /* чтобы подчеркивание не прилипало к тексту */
-  font-size: 18px;      /* по желанию */
-  transition: color 0.2s;
+  padding-bottom: 4px;  /* чтобы подчеркивание не прилипало к тексту */
+  font-size: 16px;
+  transition: color var(--transition);
+}
+
+.header a:hover,
+.header a.active {
+  color: var(--color-text);
 }
 
 /* Псевдоэлемент – само подчёркивание */
@@ -22,11 +40,12 @@
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 4px;
-  background: var(--color-border, #0077ff); /* задайте свой цвет */
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
   transform: scaleX(0);
   transition: transform 0.3s ease;
-  transform-origin: center; /* можно left/right для направления */
+  transform-origin: center;
 }
 
 /* При активной ссылке подчёркивание показывается */
@@ -34,8 +53,51 @@
   transform: scaleX(1);
 }
 
-/* Дополнительно: при наведении можно тоже показывать (по желанию) */
-.header a:hover::after {
-  transform: scaleX(1);
-  transition-duration: 0.2s;
+/* Логотип */
+.header a.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.header a.logo svg {
+  color: var(--color-accent);
+}
+
+.header a.logo::after {
+  display: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.badge {
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background-color: var(--color-secondary);
+  border-radius: 999px;
+}
+
+.logout {
+  padding: 6px 12px;
+  font-size: 14px;
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.logout:hover {
+  background-color: var(--color-surface);
 }

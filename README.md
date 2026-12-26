@@ -1,75 +1,73 @@
-# React + TypeScript + Vite
+# My Songs — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA for **My Songs**, a music app: a song catalog with search, personal playlists, and listening through embedded YouTube / Spotify players.
 
-Currently, two official plugins are available:
+Backend: [`my-songs-backend`](../my-songs-backend) (Express + Prisma + PostgreSQL).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** https://d2tcom6qw1gdl2.cloudfront.net (demo account `user@example.com` / `user12345`)
+Hosted on AWS: the build sits in a private S3 bucket and is served through CloudFront, which also proxies `/api/*` to the backend. To redeploy: `bash deploy/deploy-frontend.sh`. The full setup is in `DEPLOY.md` of the backend repository.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Song catalog**: search by title, filter by artist (click an artist name), filters are stored in the URL
+- **Listening**: YouTube or Spotify player docked at the bottom of the screen
+- **Authentication**: sign up, log in, log out. The session survives a page reload
+- **Playlists** (for logged-in users): create, rename, change color, delete; add and remove songs
+- **Admin**: sees playlists of all users (labelled with the owner)
+- Notifications for errors and successful actions, loading and empty states, animations
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** + **TypeScript** + **Vite**
+- **Redux Toolkit** (slices, `createAsyncThunk`, slice selectors)
+- **React Router**
+- **motion** (Framer Motion) for animations, **react-icons**
+- CSS Modules
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## How authentication works
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- The access token is kept **in memory only** (not in `localStorage`), so XSS cannot steal it.
+- The refresh token sits in an `httpOnly` cookie that the backend sets.
+- On startup the app calls `POST /api/auth/refresh` to restore the session.
+- `src/api/apiClient.ts` adds `Authorization: Bearer ...` to requests. On a `401` it refreshes the token once and repeats the request.
+- Concurrent refreshes share one request. The backend rotates refresh tokens and treats reuse of an old token as theft.
+- If the refresh fails, the user is logged out with a "session expired" message.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting started
 
+1. Start the backend (see its README). By default it runs on `http://localhost:3222`.
+2. Then:
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+In dev mode Vite proxies every `/api/*` request to the backend (`vite.config.ts`). The frontend and the API end up on the same origin, so the refresh cookie works without extra CORS setup. To use another backend address, copy `.env.example` to `.env` and change `VITE_BACKEND_URL`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Demo account: **user@example.com / user12345** (admin: **admin@example.com / admin12345**).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Scripts
 
+| Script            | Description |
+|-------------------|-------------|
+| `npm run dev`     | dev server |
+| `npm run build`   | type check and production build |
+| `npm run preview` | serve the production build (with the same `/api` proxy) |
+| `npm run lint`    | ESLint |
+
+## Structure
+
+```
+src/
+├── api/apiClient.ts     # fetch wrapper: base URL, token, auto refresh, unified errors
+├── app/                 # store, typed hooks, CSS variables
+├── features/
+│   ├── auth/            # authSlice, AuthForm, RequireAuth / GuestOnly guards
+│   ├── songs/           # songsSlice, search, song card
+│   ├── playlists/       # playlistsSlice, create form, playlist card
+│   └── ui/              # uiSlice (popups, players, notifications), Header, players, Loader
+├── models/              # Song, Playlist, User types
+├── pages/               # Songs, Playlists, Login, Register, 404
+└── utils/
 ```

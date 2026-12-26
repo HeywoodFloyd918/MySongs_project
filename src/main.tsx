@@ -5,11 +5,12 @@ import App from './App.tsx'
 import {BrowserRouter} from 'react-router-dom'
 import { Provider } from 'react-redux'
 import store from "./app/"
-import { fetchSongs } from './features/songs/songsSlice.ts'
-import { fetchPlaylists } from './features/playlists/playlistsSlice.ts'
-import './app/varibles.css'
-store.dispatch(fetchSongs(null))
-store.dispatch(fetchPlaylists())
+import { initAuth } from './features/auth/authSlice.ts'
+import './app/variables.css'
+
+// Песни загружает FilterSongsForm (с учётом query-параметров из URL),
+// плейлисты — authSlice после успешного входа / восстановления сессии
+store.dispatch(initAuth())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

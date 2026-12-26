@@ -1,21 +1,41 @@
-.create_playlist_form input {
-    height: 34px;
-    border: none;
+.create_playlist {
+    padding: 28px 15px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.create_playlist_form button {
-    height: 40px;
-}
-
+/* Поле и кнопка склеены в один блок — как в поиске песен */
 .create_playlist_form {
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius-small);
 }
 
-.create_playlist {
-    padding: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+.create_playlist_form input {
+    flex: 1;
+    min-width: 0;
+    border-right: none;
+    border-radius: var(--radius-small) 0 0 var(--radius-small);
+}
+
+.create_playlist_form button {
+    height: 40px;
+    border-radius: 0 var(--radius-small) var(--radius-small) 0;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.create_playlist_form button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.error {
+    margin: 8px 0 0;
+    color: var(--color-danger);
+    font-size: 14px;
 }

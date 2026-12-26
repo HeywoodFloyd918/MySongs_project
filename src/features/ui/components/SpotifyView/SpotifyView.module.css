@@ -1,7 +1,28 @@
-.spotifyIFrame{
-    border-radius: 12px;
+.spotifyWidget {
     position: fixed;
-    right: 0;
-    bottom: 0;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1500;
     width: 30%;
+    min-width: 300px;
+}
+
+.spotifyIFrame {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+}
+
+.closeButton {
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    z-index: 1;
+    padding: 6px;
+    font-size: 16px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow);
 }

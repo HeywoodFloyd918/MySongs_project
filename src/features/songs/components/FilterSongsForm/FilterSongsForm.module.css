@@ -1,22 +1,56 @@
-.filter_songs_form input {
-    height: 34px;
-    border: none;
-   
+.filter_songs {
+    padding: 28px 15px 22px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.filter_songs_form button {
-    height: 40px;
-}
-
+/* Поле и кнопка склеены в один блок */
 .filter_songs_form {
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius-small);
 }
 
-.filter_songs {
-    padding: 15px;
+.filter_songs_form input {
+    flex: 1;
+    min-width: 0;
+    border-right: none;
+    border-radius: var(--radius-small) 0 0 var(--radius-small);
+}
+
+.filter_songs_form button {
+    height: 40px;
+    border-radius: 0 var(--radius-small) var(--radius-small) 0;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.filter_songs_form button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+/* Активный фильтр по исполнителю */
+.artist_filter {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--transition);
+}
+
+.artist_filter:hover {
+    border-color: var(--color-accent);
 }
