@@ -2,10 +2,10 @@
 
 SPA for **My Songs**, a music app: a song catalog with search, personal playlists, and listening through embedded YouTube / Spotify players.
 
-Backend: [`my-songs-backend`](../my-songs-backend) (Express + Prisma + PostgreSQL).
+Backend: [`MySongs_project_b`](https://github.com/HeywoodFloyd918/MySongs_project_b) (Express + Prisma + PostgreSQL).
 
 **Live demo:** https://d2tcom6qw1gdl2.cloudfront.net (demo account `user@example.com` / `user12345`)
-Hosted on AWS: the build sits in a private S3 bucket and is served through CloudFront, which also proxies `/api/*` to the backend. To redeploy: `bash deploy/deploy-frontend.sh`. The full setup is in `DEPLOY.md` of the backend repository.
+Hosted on AWS: the build sits in a private S3 bucket and is served through CloudFront, which also proxies `/api/*` to the backend. To redeploy: `bash deploy/deploy-frontend.sh`. The full setup is in [`DEPLOY.md`](https://github.com/HeywoodFloyd918/MySongs_project_b/blob/master/DEPLOY.md) of the backend repository.
 
 ## Features
 
@@ -45,7 +45,7 @@ npm run dev        # http://localhost:5173
 
 In dev mode Vite proxies every `/api/*` request to the backend (`vite.config.ts`). The frontend and the API end up on the same origin, so the refresh cookie works without extra CORS setup. To use another backend address, copy `.env.example` to `.env` and change `VITE_BACKEND_URL`.
 
-Demo account: **user@example.com / user12345** (admin: **admin@example.com / admin12345**).
+Demo account: **user@example.com / user12345**. The admin account **admin@example.com / admin12345** works only in a local setup; the live demo uses a different admin password.
 
 ### Scripts
 
